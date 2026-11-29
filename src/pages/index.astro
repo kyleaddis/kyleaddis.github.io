@@ -1,0 +1,451 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { profile, experience, education, certifications, skills } from '../data/profile';
+
+const current = experience[0];
+const years = new Date().getFullYear() - 2011;
+
+// Lines the hero terminal "types". Rendered in full for no-JS / reduced motion.
+const session = [
+	{ cmd: 'whoami', out: [profile.name] },
+	{ cmd: 'cat role.txt', out: [`${current.title} @ ${current.company}`] },
+	{ cmd: 'echo $LOCATION', out: [profile.location] },
+	{ cmd: 'ls ~/stack', out: [skills.slice(0, 6).join('  ')] },
+];
+---
+
+<Layout>
+	<div class="bg-grid" aria-hidden="true"></div>
+	<div class="orb orb-a" aria-hidden="true"></div>
+	<div class="orb orb-b" aria-hidden="true"></div>
+
+	<nav class="topbar">
+		<a href="#top" class="brand">~/kyle<span class="caret">_</span></a>
+		<div class="navlinks">
+			<a href="#about">about</a>
+			<a href="#experience">experience</a>
+			<a href="#skills">skills</a>
+		</div>
+	</nav>
+
+	<main id="top">
+		<header class="hero">
+			<div class="hero-copy reveal">
+				<span class="prompt-chip">$ whoami</span>
+				<h1>Kyle <span class="grad">Addis</span></h1>
+				<p class="title">
+					<span class="bar"></span>
+					<span class="mono accent">{current.title}</span>
+					<span class="mono muted">// {current.company}</span>
+				</p>
+				<p class="tagline">
+					Chemical engineer turned software and data builder. I make laboratories faster with
+					automation, analytics, and the tools that glue them together.
+				</p>
+				<div class="ctas">
+					<a class="btn primary" href="#experience">→ View experience</a>
+					<a class="btn ghost" href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn ↗</a>
+				</div>
+			</div>
+
+			<div class="terminal reveal" role="img" aria-label={`Terminal: ${profile.name}, ${profile.headline}, ${profile.location}`}>
+				<div class="term-bar">
+					<span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+					<span class="term-title">kyle@addis: ~</span>
+				</div>
+				<div class="term-body" id="term" aria-hidden="true">
+					{session.map((s) => (
+						<div class="tl">
+							<div><span class="ps">kyle@addis</span><span class="muted">:</span><span class="accent">~</span><span class="muted">$&nbsp;</span><span class="cmd">{s.cmd}</span></div>
+							{s.out.map((o) => <div class="out">{o}</div>)}
+						</div>
+					))}
+					<div class="tail"><span class="ps">kyle@addis</span><span class="muted">:</span><span class="accent">~</span><span class="muted">$&nbsp;</span><span class="cursor">█</span></div>
+				</div>
+			</div>
+		</header>
+
+		<ul class="stats reveal">
+			<li><b>{years}+</b><span>years in the lab &amp; code</span></li>
+			<li><b>4×</b><span>lab throughput at MilliporeSigma</span></li>
+			<li><b>98%</b><span>faster analysis at Clariant</span></li>
+			<li><b>40×</b><span>sample throughput, automated rig</span></li>
+		</ul>
+
+		<section id="about" class="reveal">
+			<h2><span class="muted">$</span> cat about.md</h2>
+			{profile.about.map((p) => <p>{p}</p>)}
+		</section>
+
+		<section id="experience">
+			<h2 class="reveal"><span class="muted">$</span> git log --career</h2>
+			<ol class="timeline">
+				{experience.map((role, i) => (
+					<li class="reveal">
+						<span class="node" aria-hidden="true"></span>
+						<div class="card">
+							<div class="role-head">
+								<h3>{role.title}</h3>
+								<span class="dates mono">{role.dates}</span>
+							</div>
+							<p class="company mono">
+								{i === 0 && <span class="head-tag">HEAD</span>}
+								{role.company}
+								{role.location && <span class="muted"> · {role.location}</span>}
+							</p>
+							{role.highlights && (
+								<ul>
+									{role.highlights.map((h) => <li>{h}</li>)}
+								</ul>
+							)}
+						</div>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<section id="skills" class="reveal">
+			<h2><span class="muted">$</span> ls ~/skills</h2>
+			<ul class="chips">
+				{skills.map((s) => <li>{s}</li>)}
+			</ul>
+
+			<div class="split">
+				<div>
+					<h2><span class="muted">$</span> cat education.txt</h2>
+					<ul class="plain">
+						{education.map((e) => (
+							<li>
+								<h3>{e.degree}</h3>
+								<p class="mono muted small">{e.school} · {e.dates}</p>
+							</li>
+						))}
+					</ul>
+				</div>
+				<div>
+					<h2><span class="muted">$</span> ls ~/certs</h2>
+					<ul class="plain">
+						{certifications.map((c) => (
+							<li><h3>{c}</h3><p class="mono muted small">Scrum.org</p></li>
+						))}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<footer class="mono">
+			<span><span class="accent">$</span> exit</span>
+			<span class="muted">© {new Date().getFullYear()} {profile.name}</span>
+		</footer>
+	</main>
+</Layout>
+
+<script>
+	// Scroll reveal
+	const io = new IntersectionObserver(
+		(entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('visible'), io.unobserve(e.target))),
+		{ threshold: 0.12 },
+	);
+	document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+	// Terminal typing
+	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const lines = [...document.querySelectorAll<HTMLElement>('#term .tl')];
+	if (!reduce && lines.length) {
+		const cmds = lines.map((l) => l.querySelector<HTMLElement>('.cmd')!);
+		const outs = lines.map((l) => [...l.querySelectorAll<HTMLElement>('.out')]);
+		const full = cmds.map((c) => c.textContent ?? '');
+		lines.forEach((l, i) => {
+			cmds[i].textContent = '';
+			outs[i].forEach((o) => (o.style.visibility = 'hidden'));
+			l.style.display = 'none';
+		});
+		const tail = document.querySelectorAll<HTMLElement>('#term > .tail');
+		tail.forEach((t) => (t.style.display = 'none'));
+
+		const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+		(async () => {
+			await sleep(500);
+			for (let i = 0; i < lines.length; i++) {
+				lines[i].style.display = '';
+				for (const ch of full[i]) {
+					cmds[i].textContent += ch;
+					await sleep(55 + Math.random() * 45);
+				}
+				await sleep(250);
+				outs[i].forEach((o) => (o.style.visibility = ''));
+				await sleep(350);
+			}
+			tail.forEach((t) => (t.style.display = ''));
+		})();
+	}
+</script>
+
+<style>
+	.bg-grid {
+		position: fixed;
+		inset: 0;
+		background-image:
+			linear-gradient(var(--line) 1px, transparent 1px),
+			linear-gradient(90deg, var(--line) 1px, transparent 1px);
+		background-size: 40px 40px;
+		opacity: 0.25;
+		mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+		pointer-events: none;
+		z-index: -1;
+	}
+	.orb {
+		position: absolute;
+		border-radius: 50%;
+		filter: blur(80px);
+		background: var(--glow);
+		pointer-events: none;
+		z-index: -1;
+	}
+	.orb-a { width: 22rem; height: 22rem; top: 6rem; left: -6rem; }
+	.orb-b { width: 28rem; height: 28rem; top: 14rem; right: -8rem; opacity: 0.6; }
+
+	.mono { font-family: var(--mono); }
+	.muted { color: var(--muted); }
+	.accent { color: var(--accent-bright); }
+	.small { font-size: 0.85rem; }
+
+	.topbar {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.9rem max(1rem, calc((100vw - 68rem) / 2));
+		background: rgba(6, 13, 31, 0.75);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid rgba(30, 58, 95, 0.6);
+		font-family: var(--mono);
+		font-size: 0.9rem;
+	}
+	.brand { color: var(--fg); font-weight: 700; }
+	.caret { color: var(--accent-bright); animation: blink 1s step-end infinite; }
+	.navlinks { display: flex; gap: 1.25rem; }
+	.navlinks a { color: var(--muted); }
+	.navlinks a:hover { color: var(--accent-bright); text-decoration: none; }
+
+	main { max-width: 68rem; margin: 0 auto; padding: 0 1rem 3rem; }
+
+	.hero {
+		display: grid;
+		grid-template-columns: 1.1fr 1fr;
+		gap: 3rem;
+		align-items: center;
+		min-height: calc(88vh - 4rem);
+		padding: 4rem 0 2rem;
+	}
+	.prompt-chip {
+		display: inline-block;
+		font-family: var(--mono);
+		font-size: 0.8rem;
+		font-weight: 700;
+		color: var(--accent-bright);
+		background: var(--glow);
+		padding: 0.15rem 0.55rem;
+		border-radius: 4px;
+		margin-bottom: 1.25rem;
+	}
+	h1 {
+		font-size: clamp(2.75rem, 8vw, 4.75rem);
+		line-height: 1.02;
+		letter-spacing: -0.03em;
+		margin: 0 0 1rem;
+	}
+	.grad {
+		background: linear-gradient(135deg, var(--accent), #a5b4fc 60%, var(--fg));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+	.title { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 0 1.25rem; font-size: 1.1rem; }
+	.title .accent { font-weight: 700; }
+	.bar { width: 4px; height: 1.4rem; border-radius: 2px; background: var(--accent); }
+	.tagline { color: var(--muted); font-size: 1.1rem; max-width: 34rem; margin: 0 0 2rem; }
+	.ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+	.btn {
+		font-family: var(--mono);
+		font-size: 0.9rem;
+		font-weight: 700;
+		padding: 0.7rem 1.2rem;
+		border-radius: 8px;
+		border: 1px solid var(--accent);
+		transition: transform 0.15s ease, box-shadow 0.15s ease;
+	}
+	.btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 0 24px var(--glow); }
+	.btn.primary { background: var(--accent); color: var(--bg); }
+	.btn.ghost { background: var(--glow); color: var(--accent-bright); }
+
+	.terminal {
+		background: rgba(12, 22, 49, 0.9);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.08), 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 60px var(--glow);
+		overflow: hidden;
+		min-width: 0;
+	}
+	.term-bar {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.7rem 0.9rem;
+		background: var(--surface-raised);
+		border-bottom: 1px solid var(--line);
+	}
+	.dot { width: 12px; height: 12px; border-radius: 50%; }
+	.dot.r { background: #ff5f57; }
+	.dot.y { background: #febc2e; }
+	.dot.g { background: #28c840; }
+	.term-title { margin-left: auto; margin-right: auto; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); transform: translateX(-1.2rem); }
+	.term-body {
+		margin: 0;
+		padding: 1.1rem 1.2rem 1.4rem;
+		font-family: var(--mono);
+		font-size: 0.88rem;
+		line-height: 1.75;
+		min-height: 17rem;
+		word-break: break-word;
+	}
+	.tl { margin-bottom: 0.35rem; }
+	.out { white-space: pre-wrap; }
+	.ps { color: var(--green); }
+	.cmd { color: var(--fg); }
+	.out { color: var(--amber); }
+	.cursor { color: var(--accent-bright); animation: blink 1s step-end infinite; }
+	@keyframes blink { 50% { opacity: 0; } }
+
+	.stats {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 3rem;
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1rem;
+	}
+	.stats li {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		padding: 1rem;
+		text-align: center;
+	}
+	.stats b { display: block; font-family: var(--mono); font-size: 1.6rem; color: var(--accent-bright); }
+	.stats span { font-size: 0.8rem; color: var(--muted); }
+
+	section { padding: 3rem 0; }
+	h2 {
+		font-family: var(--mono);
+		font-size: 1rem;
+		color: var(--accent-bright);
+		margin: 0 0 1.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	h2::after {
+		content: '';
+		flex: 0 1 6rem;
+		height: 1px;
+		background: linear-gradient(90deg, var(--accent), transparent);
+	}
+	#about p { max-width: 46rem; font-size: 1.05rem; }
+	h3 { font-size: 1.05rem; margin: 0; }
+
+	.timeline { list-style: none; padding: 0 0 0 1.75rem; margin: 0; position: relative; }
+	.timeline::before {
+		content: '';
+		position: absolute;
+		left: 5px;
+		top: 0.5rem;
+		bottom: 0.5rem;
+		width: 1px;
+		background: linear-gradient(to bottom, var(--accent), var(--line) 85%, transparent);
+	}
+	.timeline > li { position: relative; margin-bottom: 1.25rem; }
+	.node {
+		position: absolute;
+		left: calc(-1.75rem + 1px);
+		top: 1.35rem;
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--accent);
+		border: 2px solid var(--bg);
+		box-shadow: 0 0 10px var(--accent);
+	}
+	.card {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		padding: 1.1rem 1.3rem;
+		transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+	}
+	.card:hover { border-color: var(--accent); box-shadow: 0 0 24px var(--glow); transform: translateY(-2px); }
+	.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; }
+	.dates { color: var(--muted); font-size: 0.8rem; }
+	.company { margin: 0.2rem 0 0.4rem; color: var(--accent-bright); font-size: 0.85rem; }
+	.head-tag {
+		display: inline-block;
+		font-size: 0.68rem;
+		font-weight: 700;
+		color: var(--bg);
+		background: var(--green);
+		border-radius: 4px;
+		padding: 0 0.35rem;
+		margin-right: 0.5rem;
+		vertical-align: 1px;
+	}
+	.card ul { margin: 0.5rem 0 0; padding-left: 1.1rem; color: #b6c2d4; font-size: 0.95rem; }
+	.card ul li { margin-bottom: 0.3rem; }
+	.card ul li::marker { content: '› '; color: var(--accent); font-family: var(--mono); }
+
+	.chips { list-style: none; padding: 0; margin: 0 0 3rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+	.chips li {
+		font-family: var(--mono);
+		font-size: 0.78rem;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		color: var(--accent-bright);
+		background: rgba(59, 130, 246, 0.12);
+		border: 1px solid transparent;
+		border-radius: 999px;
+		padding: 0.3rem 0.8rem;
+		transition: border-color 0.2s ease;
+	}
+	.chips li:hover { border-color: var(--accent); }
+	.split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+	.plain { list-style: none; padding: 0; margin: 0; }
+	.plain li { margin-bottom: 1rem; }
+	.plain p { margin: 0.1rem 0 0; }
+
+	footer {
+		display: flex;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		border-top: 1px solid var(--line);
+		padding-top: 1.5rem;
+		font-size: 0.85rem;
+	}
+
+	.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+	.reveal.visible { opacity: 1; transform: none; }
+	@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+	@media (max-width: 860px) {
+		.hero { grid-template-columns: 1fr; min-height: auto; gap: 2rem; padding-top: 3rem; }
+		.stats { grid-template-columns: repeat(2, 1fr); }
+		.split { grid-template-columns: 1fr; }
+	}
+	@media (max-width: 480px) {
+		.navlinks a:not(:last-child) { display: none; }
+		.term-body { font-size: 0.78rem; min-height: 15rem; }
+	}
+</style>

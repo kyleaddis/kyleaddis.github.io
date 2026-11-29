@@ -1,0 +1,113 @@
+export const profile = {
+	name: 'Kyle Addis',
+	headline: 'Solutions Architect at Biosero',
+	location: 'Columbus, Ohio',
+	linkedin: 'https://www.linkedin.com/in/kyle-addis-87943766/',
+	about: [
+		'I’m a chemical engineer turned software and data specialist. For more than a decade I’ve built tools that make laboratories faster and smarter, from corrosion models and high-throughput test rigs to reaction-data applications and analytics pipelines.',
+		'At MilliporeSigma I built a classification model that quadrupled lab throughput and a full-stack app chemists use to annotate reaction data. At Clariant I automated analyses that used to take days and now take minutes. Today I design lab automation solutions as a Solutions Architect at Biosero.',
+	],
+};
+
+export type Role = {
+	title: string;
+	company: string;
+	dates: string;
+	location?: string;
+	highlights?: string[];
+};
+
+export const experience: Role[] = [
+	{
+		title: 'Solutions Architect',
+		company: 'Biosero',
+		dates: 'May 2026 – Present',
+	},
+	{
+		title: 'Data Analyst',
+		company: 'Doximity',
+		dates: 'Sep 2025 – Apr 2026',
+		location: 'Remote',
+		highlights: [
+			'Developed a new metric for scoring NPI-to-user matching, increasing successful matches in the heuristic matching process.',
+			'Analyzed email campaign data to measure short- and long-term user resurrection rates by the profile section each email referenced.',
+		],
+	},
+	{
+		title: 'Career break & relocation',
+		company: 'Pune, India',
+		dates: 'Jul 2024 – Jul 2025',
+		highlights: [
+			'Continued professional development in data analysis, automation, and embedded systems, with coursework in Python, SQL, and backend development.',
+			'Picked up CAD modeling, statistical testing, GenAI, Git, C, and Linux.',
+		],
+	},
+	{
+		title: 'Senior Scientist – Software Specialist',
+		company: 'MilliporeSigma',
+		dates: 'Jul 2023 – Jul 2024',
+		location: 'Boston, MA',
+		highlights: [
+			'Implemented a Python classification model to categorize AI-generated reaction pathways, optimizing batch synthesis scheduling and increasing lab throughput 4×.',
+			'Built a full-stack internal app (Flask, PostgreSQL, JavaScript) for chemists to visualize, annotate, and edit reaction data.',
+			'Automated extraction and analysis of HPLC results from PDF reports, identifying peak signatures across experiments.',
+			'Worked with IT and lab stakeholders on data governance, security, and integration within an air-gapped research network.',
+		],
+	},
+	{
+		title: 'Automation Scientist',
+		company: 'Clariant',
+		dates: 'Apr 2018 – Jun 2023',
+		location: 'The Woodlands, TX',
+		highlights: [
+			'Led time-series analysis of hydrate inhibitor performance with Power BI dashboards, cutting analysis time 98%, from several days to under 5 minutes.',
+			'Co-developed an automated 8-channel capacitance system for asphaltene inhibitor testing, reducing sample size 99% and raising throughput from 5 to 200+ samples per day.',
+			'Designed an iterative algorithm for pour point depressant testing that reduced testing time from a week to under 24 hours.',
+			'Automated Hansen Solubility Parameter calculations, which were integral to a multimillion-euro surfactant characterization project.',
+			'Built Python tools for ternary and contour visualizations of emulsion stability, and a low-cost stability metric analogous to the Turbiscan Stability Index.',
+		],
+	},
+	{
+		title: 'Corrosion Engineer',
+		company: 'Clariant',
+		dates: 'Sep 2014 – Apr 2018',
+		location: 'The Woodlands, TX',
+		highlights: [
+			'Formulated and tested new corrosion inhibitor chemistries using glass cells, autoclaves, and jet impingement equipment.',
+			'Developed a downhole corrosion prediction model extending de Waard with fugacity, water chemistry activities, and modern CO₂/H₂S solubility.',
+			'Led a project to catalog and analyze 20+ years of historical corrosion data for new insight into inhibitor performance.',
+		],
+	},
+	{
+		title: 'Graduate Researcher',
+		company: 'Institute for Corrosion and Multiphase Technology',
+		dates: 'Sep 2011 – Dec 2014',
+		location: 'Athens, OH',
+		highlights: [
+			'Researched high-pressure, high-temperature corrosion using glass cells, flow loops, and electrochemical techniques.',
+			'Developed WellCORP, a downhole well tubing corrosion model, and ThermoCORP, a tool for generating Pourbaix diagrams.',
+		],
+	},
+];
+
+export const education = [
+	{ degree: 'M.S., Chemical Engineering', school: 'Ohio University', dates: '2011 – 2014' },
+	{ degree: 'B.S., Chemical Engineering', school: 'Ohio University', dates: '2006 – 2011' },
+];
+
+export const certifications = ['Professional Scrum Master I'];
+
+export const skills = [
+	'Python',
+	'SQL',
+	'JavaScript',
+	'Flask',
+	'PostgreSQL',
+	'Snowflake',
+	'Power BI',
+	'LabVIEW',
+	'Lab Automation',
+	'Data Analysis',
+	'Corrosion Engineering',
+	'Scrum',
+];
