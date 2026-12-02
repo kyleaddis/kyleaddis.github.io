@@ -1,0 +1,105 @@
+---
+import CorrodeLayout from '../../layouts/CorrodeLayout.astro';
+---
+
+<CorrodeLayout
+	title="Sources · corrode"
+	description="The papers, standards and software behind corrode's corrosion models."
+	current="sources"
+>
+	<h1>Sources</h1>
+	<p class="lede">
+		Each model is written from its published equations. These are the papers, standards and software it is built on
+		and checked against. The
+		<a href="https://github.com/kyleaddis/corrode/blob/main/docs/VALIDATION.md">validation report</a> shows every
+		comparison in detail.
+	</p>
+
+	<div class="sources-page">
+		<section class="panel" aria-labelledby="models-heading">
+			<h2 id="models-heading">Models</h2>
+			<ol class="sources">
+				<li>
+					de Waard, C., Lotz, U. &amp; Milliams, D. E. (1991). Predictive model for CO<sub>2</sub> corrosion
+					engineering in wet natural gas pipelines. <cite>Corrosion</cite> 47(12), 976–985.
+					<a href="https://doi.org/10.5006/1.3585212">doi:10.5006/1.3585212</a>
+					<span class="source-use">The De Waard-Lotz-Milliams (1991) model, and checks against its examples.</span>
+				</li>
+				<li>
+					de Waard, C., Lotz, U. &amp; Dugstad, A. (1995). Influence of liquid flow velocity on CO<sub>2</sub>
+					corrosion: a semi-empirical model. <cite>CORROSION/95</cite>, paper 128. NACE International.
+					<a href="https://www.osti.gov/biblio/106125">OSTI record</a>
+					<span class="source-use">The De Waard-Lotz-Dugstad (1995) model, and its measured rates.</span>
+				</li>
+				<li>
+					NORSOK M-506, Rev. 2 (2005). <cite>CO<sub>2</sub> corrosion rate calculation model.</cite> Standards
+					Norway.
+					<span class="source-use">The NORSOK M-506 model. Its coefficients were taken from NeqSim (below).</span>
+				</li>
+				<li>
+					Nešić, S., Zheng, Y., Jing, N., Navabzadeh Esmaeely, S. &amp; Ma, Z. (2018).
+					<cite>FREECORP 2.0: Theoretical Background and Verification.</cite> Institute for Corrosion and
+					Multiphase Technology, Ohio University.
+					<a href="https://secure.icmt.ohio.edu/web/software/public/release/FREECORPTM.pdf">PDF</a>
+					<span class="source-use">The FREECORP 2.0 model, for CO<sub>2</sub> and H<sub>2</sub>S, and its
+						published curves and rates.</span>
+				</li>
+				<li>
+					Nešić, S., Li, H., Huang, J. &amp; Sormaz, D. (2009). An open source mechanistic model for
+					CO<sub>2</sub>/H<sub>2</sub>S corrosion of carbon steel. <cite>CORROSION 2009</cite>, paper 09572.
+					NACE International.
+					<a href="https://www.icmt.ohio.edu/documents/publications/8203.pdf">PDF</a>
+					<span class="source-use">FREECORP's flow factor, and flow-loop measurements.</span>
+				</li>
+				<li>
+					Nešić, S., Postlethwaite, J. &amp; Olsen, S. (1996). An electrochemical model for prediction of
+					corrosion of mild steel in aqueous carbon dioxide solutions. <cite>Corrosion</cite> 52(4), 280–294.
+					<span class="source-use">The H<sub>2</sub>CO<sub>3</sub> diffusion coefficient used in FREECORP.</span>
+				</li>
+			</ol>
+		</section>
+
+		<section class="panel" aria-labelledby="software-heading">
+			<h2 id="software-heading">Software</h2>
+			<ol class="sources">
+				<li>
+					NeqSim, Equinor. An open-source Java library for fluid properties and process simulation
+					(Apache-2.0). <a href="https://github.com/equinor/neqsim">GitHub</a> ·
+					<a href="https://equinor.github.io/neqsim/process/corrosion/norsok_m506_corrosion_rate">NORSOK M-506
+						documentation</a>
+					<span class="source-use">The NORSOK M-506 coefficients, and the example and test values corrode
+						matches.</span>
+				</li>
+			</ol>
+		</section>
+
+		<section class="panel" aria-labelledby="examples-heading">
+			<h2 id="examples-heading">Worked examples</h2>
+			<ol class="sources">
+				<li>
+					Aaker, G. A., Jr. CO<sub>2</sub> corrosion predictions. Engineering Services, LP.
+					<a href="https://engineeringserviceslp.com/wp-content/uploads/2020/11/CORR1-PREDICTIONS.pdf">PDF</a>
+					<span class="source-use">A De Waard (1991) calculation for a gas line.</span>
+				</li>
+				<li>
+					Midstream Calculator. CO<sub>2</sub> corrosion fundamentals.
+					<a href="https://midstreamcalculator.com/engineering/pipeline-ops/co2-corrosion-fundamentals.html">Web
+						page</a>
+					<span class="source-use">A De Waard (1991) base-rate example.</span>
+				</li>
+			</ol>
+		</section>
+
+		<p class="mono"><a href="/corrode/">← Back to the calculator</a></p>
+	</div>
+</CorrodeLayout>
+
+<style is:global>
+	.corrode .sources-page { display: grid; gap: 1.25rem; max-width: 52rem; }
+	.corrode .sources-page > p { margin: 0; }
+	.corrode .sources { margin: 0; padding-left: 1.4em; display: grid; gap: 0.9rem; color: #b6c2d4; }
+	.corrode .sources li::marker { color: var(--accent); font-family: var(--mono); }
+	.corrode .sources cite { color: var(--fg); }
+	.corrode .sources a { overflow-wrap: anywhere; }
+	.corrode .source-use { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.85rem; }
+</style>

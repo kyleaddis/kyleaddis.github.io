@@ -1,0 +1,122 @@
+---
+// The corrode calculator's pages: the site's look, with a top bar of their own.
+import Layout from './Layout.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	current: 'calculator' | 'sources';
+}
+const { title, description, current } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+	<div class="corrode">
+		<nav class="c-topbar" aria-label="Site">
+			<a href="/" class="c-brand">~/kyle<span class="c-caret">_</span></a>
+			<div class="c-navlinks">
+				<a href="/corrode/" aria-current={current === 'calculator' ? 'page' : undefined}>calculator</a>
+				<a href="/corrode/sources/" aria-current={current === 'sources' ? 'page' : undefined}>sources</a>
+				<a href="https://github.com/kyleaddis/corrode" rel="noopener">source ↗</a>
+			</div>
+		</nav>
+
+		<main class="c-main">
+			<slot />
+		</main>
+
+		<footer class="c-footer mono">
+			<p>
+				<span class="accent">$</span> corrode · Open source (Apache-2.0) ·
+				<a href="/corrode/sources/">Sources</a>
+			</p>
+			<p class="muted">
+				These are model estimates: check them against the original papers before relying on them for engineering
+				decisions. FREECORP is a trademark of Ohio University, which is not affiliated with this app.
+			</p>
+		</footer>
+	</div>
+</Layout>
+
+<style is:global>
+	/* Elements here are also built by script, so the styles are global, scoped by .corrode. */
+	.corrode {
+		--series-1: #3987e5;
+		--series-2: #d95926;
+		--series-3: #199e70;
+		--series-4: #c98500;
+		--series-5: #d55181;
+		--grid: #16294a;
+		--error: #f87171;
+		--warning-bg: rgba(251, 191, 36, 0.08);
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+	/* Rules such as display: grid would otherwise show elements the script hides. */
+	.corrode [hidden] { display: none !important; }
+	.corrode .mono { font-family: var(--mono); }
+	.corrode .muted { color: var(--muted); }
+	.corrode .accent { color: var(--accent-bright); }
+
+	.c-topbar {
+		position: sticky;
+		top: 0;
+		z-index: 10;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 1rem;
+		padding: 0.9rem max(1rem, calc((100vw - 68rem) / 2));
+		background: rgba(6, 13, 31, 0.85);
+		backdrop-filter: blur(10px);
+		border-bottom: 1px solid rgba(30, 58, 95, 0.6);
+		font-family: var(--mono);
+		font-size: 0.9rem;
+	}
+	.c-brand { color: var(--fg); font-weight: 700; }
+	.c-caret { color: var(--accent-bright); animation: c-blink 1s step-end infinite; }
+	@keyframes c-blink { 50% { opacity: 0; } }
+	.c-navlinks { display: flex; gap: 1.25rem; }
+	.c-navlinks a { color: var(--muted); }
+	.c-navlinks a:hover, .c-navlinks a[aria-current='page'] { color: var(--accent-bright); text-decoration: none; }
+
+	.c-main { width: 100%; max-width: 68rem; margin: 0 auto; padding: 2.5rem 1rem 3rem; flex: 1; }
+	.corrode h1 {
+		font-size: clamp(2rem, 6vw, 2.75rem);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		margin: 0 0 0.5rem;
+	}
+	.corrode .lede { color: var(--muted); font-size: 1.05rem; max-width: 46rem; margin: 0 0 2rem; }
+	.corrode h2 {
+		font-family: var(--mono);
+		font-size: 1rem;
+		color: var(--accent-bright);
+		margin: 0 0 1rem;
+	}
+	.corrode h3 { font-size: 0.95rem; margin: 1.25rem 0 0.5rem; }
+	.corrode .panel {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: 12px;
+		padding: 1.25rem;
+		min-width: 0;
+	}
+	.corrode :focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+
+	.c-footer {
+		border-top: 1px solid var(--line);
+		max-width: 68rem;
+		width: calc(100% - 2rem);
+		margin: 0 auto;
+		padding: 1.25rem 0 2rem;
+		font-size: 0.8rem;
+	}
+	.c-footer p { margin: 0 0 0.4rem; }
+
+	@media (max-width: 480px) {
+		.c-navlinks { gap: 0.9rem; }
+		.c-navlinks a:last-child { display: none; }
+	}
+</style>

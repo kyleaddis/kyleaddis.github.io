@@ -91,7 +91,7 @@ export const experience: Role[] = [
 ];
 
 export type Project = {
-	slug: 'pycorr' | 'skyfire-crown' | 'little-hero-games';
+	slug: 'corrode' | 'skyfire-crown' | 'little-hero-games';
 	title: string;
 	kind: string;
 	description: string;
@@ -102,14 +102,14 @@ export type Project = {
 
 export const projects: Project[] = [
 	{
-		slug: 'pycorr',
-		title: 'pycorr',
-		kind: 'web app + python library',
+		slug: 'corrode',
+		title: 'corrode',
+		kind: 'web app + typescript library',
 		description:
-			'Estimate CO₂ and H₂S corrosion rates for carbon steel right in the browser. Implements De Waard (1991, 1995), NORSOK M-506, and FREECORP 2.0 from the published papers, validated against published results, and runs client-side with Pyodide.',
-		tags: ['Python', 'Pyodide', 'Corrosion', 'CLI'],
-		url: 'https://kyleaddis.com/pycorr/',
-		repo: 'https://github.com/kyleaddis/pycorr',
+			'Estimate CO₂ and H₂S corrosion rates for carbon steel right in the browser, with polarization curves. Implements De Waard (1991, 1995), NORSOK M-506, and FREECORP 2.0 from the published papers and checks them against published results.',
+		tags: ['TypeScript', 'Astro', 'Corrosion', 'Data viz'],
+		url: 'https://kyleaddis.com/corrode/',
+		repo: 'https://github.com/kyleaddis/corrode',
 	},
 	{
 		slug: 'skyfire-crown',

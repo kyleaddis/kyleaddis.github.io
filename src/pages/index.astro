@@ -2,11 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import { Image } from 'astro:assets';
 import { profile, experience, education, certifications, skills, projects } from '../data/profile';
-import pycorrShot from '../assets/projects/pycorr.png';
+import corrodeShot from '../assets/projects/corrode.png';
 import skyfireShot from '../assets/projects/skyfire-crown.png';
 import heroShot from '../assets/projects/little-hero-games.png';
 
-const shots = { pycorr: pycorrShot, 'skyfire-crown': skyfireShot, 'little-hero-games': heroShot };
+const shots = { corrode: corrodeShot, 'skyfire-crown': skyfireShot, 'little-hero-games': heroShot };
 
 const current = experience[0];
 const years = new Date().getFullYear() - 2011;
