@@ -9,7 +9,6 @@ import heroShot from '../assets/projects/little-hero-games.png';
 const shots = { corrode: corrodeShot, 'skyfire-crown': skyfireShot, 'little-hero-games': heroShot };
 
 const current = experience[0];
-const years = new Date().getFullYear() - 2011;
 
 // Lines the hero terminal "types". Rendered in full for no-JS / reduced motion.
 const session = [
@@ -46,8 +45,8 @@ const session = [
 					<span class="mono muted">// {current.company}</span>
 				</p>
 				<p class="tagline">
-					Chemical engineer turned software and data builder. I make laboratories faster with
-					automation, analytics, and the tools that glue them together.
+					Chemical engineer by training, tinkerer by nature. These days that means servers in the
+					closet, a 3D printer that’s always running, and a fish tank I keep over-engineering.
 				</p>
 				<div class="ctas">
 					<a class="btn primary" href="#experience">→ View experience</a>
@@ -71,13 +70,6 @@ const session = [
 				</div>
 			</div>
 		</header>
-
-		<ul class="stats reveal">
-			<li><b>{years}+</b><span>years in the lab &amp; code</span></li>
-			<li><b>4×</b><span>lab throughput at MilliporeSigma</span></li>
-			<li><b>98%</b><span>faster analysis at Clariant</span></li>
-			<li><b>40×</b><span>sample throughput, automated rig</span></li>
-		</ul>
 
 		<section id="about" class="reveal">
 			<h2><span class="muted">$</span> cat about.md</h2>
@@ -356,24 +348,6 @@ const session = [
 	.cursor { color: var(--accent-bright); animation: blink 1s step-end infinite; }
 	@keyframes blink { 50% { opacity: 0; } }
 
-	.stats {
-		list-style: none;
-		padding: 0;
-		margin: 0 0 3rem;
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 1rem;
-	}
-	.stats li {
-		background: var(--surface);
-		border: 1px solid var(--line);
-		border-radius: 10px;
-		padding: 1rem;
-		text-align: center;
-	}
-	.stats b { display: block; font-family: var(--mono); font-size: 1.6rem; color: var(--accent-bright); }
-	.stats span { font-size: 0.8rem; color: var(--muted); }
-
 	section { padding: 3rem 0; }
 	h2 {
 		font-family: var(--mono);
@@ -513,7 +487,6 @@ const session = [
 
 	@media (max-width: 860px) {
 		.hero { grid-template-columns: 1fr; min-height: auto; gap: 2rem; padding-top: 3rem; }
-		.stats { grid-template-columns: repeat(2, 1fr); }
 		.split { grid-template-columns: 1fr; }
 		.projects { grid-template-columns: 1fr; }
 	}
