@@ -90,6 +90,49 @@ export const experience: Role[] = [
 	},
 ];
 
+export type Project = {
+	slug: 'pycorr' | 'skyfire-crown' | 'little-hero-games';
+	title: string;
+	kind: string;
+	description: string;
+	tags: string[];
+	url: string;
+	repo: string;
+};
+
+export const projects: Project[] = [
+	{
+		slug: 'pycorr',
+		title: 'pycorr',
+		kind: 'web app + python library',
+		description:
+			'Estimate CO₂ and H₂S corrosion rates for carbon steel right in the browser. Implements De Waard (1991, 1995), NORSOK M-506, and FREECORP 2.0 from the published papers, validated against published results, and runs client-side with Pyodide.',
+		tags: ['Python', 'Pyodide', 'Corrosion', 'CLI'],
+		url: 'https://kyleaddis.com/pycorr/',
+		repo: 'https://github.com/kyleaddis/pycorr',
+	},
+	{
+		slug: 'skyfire-crown',
+		title: 'Skyfire Crown',
+		kind: 'browser game',
+		description:
+			'A friendly dragon-duel game for ages 9–12. Pick a dragon from one of five elemental clans, win five Sky Trials, and become the next Dragon Queen. Plays with a keyboard or touch, and installs to an iPad home screen.',
+		tags: ['JavaScript', 'Canvas', 'Game', 'iPad'],
+		url: 'https://kyleaddis.com/skyfire-crown/',
+		repo: 'https://github.com/kyleaddis/skyfire-crown',
+	},
+	{
+		slug: 'little-hero-games',
+		title: 'Little Hero Games',
+		kind: 'toddler games',
+		description:
+			'Three touch-first games for toddlers on iPad, including Fire Hero, a firefighter game, plus Dino Snacks and Space Rocks.',
+		tags: ['JavaScript', 'Touch', 'Game', 'iPad'],
+		url: 'https://kyleaddis.com/little-hero-games/',
+		repo: 'https://github.com/kyleaddis/little-hero-games',
+	},
+];
+
 export const education = [
 	{ degree: 'M.S., Chemical Engineering', school: 'Ohio University', dates: '2011 – 2014' },
 	{ degree: 'B.S., Chemical Engineering', school: 'Ohio University', dates: '2006 – 2011' },
