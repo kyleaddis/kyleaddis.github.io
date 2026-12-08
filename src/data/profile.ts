@@ -123,13 +123,61 @@ export const projects: Project[] = [
 	},
 	{
 		slug: 'little-hero-games',
-		title: 'Little Hero Games',
+		title: 'Little Heroes',
 		kind: 'toddler games',
 		description:
 			'Three touch-first games for toddlers on iPad, including Fire Hero, a firefighter game, plus Dino Snacks and Space Rocks.',
 		tags: ['JavaScript', 'Touch', 'Game', 'iPad'],
 		url: 'https://kyleaddis.com/little-hero-games/',
 		repo: 'https://github.com/kyleaddis/little-hero-games',
+	},
+];
+
+export type Game = {
+	slug: 'little-heroes-3d' | 'little-hero-games' | 'skyfire-crown';
+	title: string;
+	kind: string;
+	ages: string;
+	description: string;
+	tags: string[];
+	url: string;
+	repo: string;
+};
+
+// Everything here plays in a browser: no install, no sign-in.
+export const games: Game[] = [
+	{
+		slug: 'little-heroes-3d',
+		title: 'Little Heroes 3D',
+		kind: '3D rail shooter',
+		ages: 'young kids',
+		description:
+			'An arcade light-gun ride in 3D. Spray flames, feed hungry dinos, or blast space rocks while the vehicle drives you from stop to stop. Enemies duck behind cover, head shots score critical hits, and nobody ever loses.',
+		tags: ['Three.js', 'WebGL', 'Mouse or touch'],
+		url: 'https://kyleaddis.com/little-hero-games/little-heroes-3d.html',
+		repo: 'https://github.com/kyleaddis/little-hero-games',
+	},
+	{
+		slug: 'little-hero-games',
+		title: 'Little Heroes',
+		kind: '2D tap games',
+		ages: 'toddlers',
+		description:
+			'Three touch-first games for toddlers on iPad: Fire Hero, a firefighter game, plus Dino Snacks and Space Rocks. Big targets, happy sounds, and no way to fail.',
+		tags: ['Canvas', 'Touch', 'iPad'],
+		url: 'https://kyleaddis.com/little-hero-games/',
+		repo: 'https://github.com/kyleaddis/little-hero-games',
+	},
+	{
+		slug: 'skyfire-crown',
+		title: 'Skyfire Crown',
+		kind: 'dragon duels',
+		ages: 'ages 9–12',
+		description:
+			'Pick a dragon from one of five elemental clans, win five Sky Trials, and become the next Dragon Queen. Plays with a keyboard or touch, and installs to an iPad home screen.',
+		tags: ['Canvas', 'Keyboard or touch', 'iPad'],
+		url: 'https://kyleaddis.com/skyfire-crown/',
+		repo: 'https://github.com/kyleaddis/skyfire-crown',
 	},
 ];
 

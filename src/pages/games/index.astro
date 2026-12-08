@@ -1,0 +1,199 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import { profile, games } from '../../data/profile';
+import heroes3dShot from '../../assets/projects/little-heroes-3d.png';
+import heroShot from '../../assets/projects/little-hero-games.png';
+import skyfireShot from '../../assets/projects/skyfire-crown.png';
+
+const shots = { 'little-heroes-3d': heroes3dShot, 'little-hero-games': heroShot, 'skyfire-crown': skyfireShot };
+const year = new Date().getFullYear();
+
+const tabs = [
+	{ href: '/#readme', label: 'README.md' },
+	{ href: '/#projects', label: 'projects.ts' },
+	{ href: '/#career', label: 'career.log' },
+	{ href: '/#stack', label: 'stack.json' },
+	{ href: '/games/', label: 'games/', active: true },
+];
+---
+
+<Layout title="Games · Kyle Addis" description="Browser games by Kyle Addis for kids from toddlers to tweens. Free to play, no install.">
+	<div class="ide">
+		<header class="titlebar">
+			<span class="lights" aria-hidden="true"><span></span><span></span><span></span></span>
+			<span class="window-title">kyle-addis — ~/workspace/games</span>
+			<a href={profile.linkedin} rel="me noopener" target="_blank">linkedin ↗</a>
+		</header>
+
+		<nav class="tabs" aria-label="Pages">
+			{tabs.map((t) => <a href={t.href} class:list={['tab', { active: t.active }]} aria-current={t.active ? 'page' : undefined}>{t.label}</a>)}
+		</nav>
+
+		<main>
+			<header class="intro">
+				<p class="comment"># games/</p>
+				<h1>Games</h1>
+				<p class="lede">
+					Small games for kids, from toddlers to tweens. They all run in the browser on a computer or an
+					iPad, with nothing to install.
+				</p>
+			</header>
+
+			<ul class="games">
+				{games.map((g) => (
+					<li class="game">
+						<a class="shot" href={g.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+							<Image src={shots[g.slug]} alt="" widths={[480, 800]} sizes="(max-width: 860px) 100vw, 33vw" />
+						</a>
+						<div class="game-body">
+							<p class="kind">{g.kind} · {g.ages}</p>
+							<h2>{g.title}</h2>
+							<p class="desc">{g.description}</p>
+							<ul class="tags">{g.tags.map((t) => <li>{t}</li>)}</ul>
+							<p class="links">
+								<a class="play" href={g.url} target="_blank" rel="noopener">▶ play</a>
+								<a href={g.repo} target="_blank" rel="noopener">source</a>
+							</p>
+						</div>
+					</li>
+				))}
+			</ul>
+		</main>
+
+		<footer class="statusbar">
+			<span>⎇ main</span><span>{games.length} games</span>
+			<span class="push">{profile.location}</span><span>UTF-8</span><span>© {year} {profile.name}</span>
+		</footer>
+	</div>
+</Layout>
+
+<style>
+	/* Same editor look as the homepage. */
+	.ide {
+		--bg: #0f1117;
+		--pane: #13161e;
+		--raised: #161922;
+		--sel: #1d2230;
+		--line: #262b38;
+		--line-strong: #343b4c;
+		--fg: #d8dee9;
+		--fg-bright: #f1f4f9;
+		--body: #a9b1c2;
+		--muted: #8b93a7;
+		--teal: #5eead4;
+		--teal-bright: #99f6e4;
+		--amber: #fbbf24;
+
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+		background: var(--bg);
+		color: var(--fg);
+	}
+	:global(body) { background: #0f1117; }
+	:global(html) { scrollbar-color: #343b4c #0f1117; }
+	:global(::selection) { background: #5eead4; color: #0f1117; }
+
+	.ide a { color: var(--teal); }
+	.ide a:hover { color: var(--teal-bright); }
+
+	.titlebar, .tabs, .statusbar, .comment, .kind, .tags, .links { font-family: var(--mono); }
+
+	.titlebar {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.6rem 1rem;
+		background: var(--raised);
+		border-bottom: 1px solid var(--line);
+		font-size: 0.8rem;
+	}
+	.lights { display: flex; gap: 7px; }
+	.lights span { width: 11px; height: 11px; border-radius: 50%; background: #3a4050; }
+	.window-title { margin: 0 auto; color: var(--muted); }
+	.titlebar a { color: var(--muted); }
+
+	.tabs {
+		position: sticky;
+		top: 2.4rem;
+		z-index: 10;
+		display: flex;
+		overflow-x: auto;
+		background: var(--pane);
+		border-bottom: 1px solid var(--line);
+		font-size: 0.82rem;
+		scrollbar-width: none;
+	}
+	.tab { padding: 0.6rem 1.1rem; color: var(--muted) !important; white-space: nowrap; border-top: 2px solid transparent; }
+	.tab:hover { text-decoration: none; color: var(--fg) !important; }
+	.tab.active { background: var(--bg); color: var(--fg) !important; border-top-color: var(--teal); }
+
+	main {
+		flex: 1;
+		width: 100%;
+		max-width: 72rem;
+		margin: 0 auto;
+		padding: 3.5rem clamp(1.25rem, 5vw, 4.5rem) 4.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 2.5rem;
+	}
+
+	.intro { display: flex; flex-direction: column; gap: 1rem; }
+	.comment { margin: 0; font-size: 0.82rem; color: var(--amber); }
+	h1 { margin: 0; font-size: clamp(2.6rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.035em; color: var(--fg-bright); }
+	.lede { margin: 0; max-width: 38em; font-size: 1.08rem; line-height: 1.6; color: var(--body); }
+
+	.games { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; }
+	.game {
+		display: flex;
+		flex-direction: column;
+		background: var(--raised);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		overflow: hidden;
+		transition: border-color 0.2s ease, transform 0.2s ease;
+	}
+	.game:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+	.shot :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); }
+	.game-body { flex: 1; display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem 1.25rem 1.25rem; }
+	.kind { margin: 0; font-size: 0.75rem; color: var(--amber); }
+	h2 { margin: 0; font-size: 1.2rem; color: var(--fg-bright); }
+	.desc { margin: 0; flex: 1; font-size: 0.9rem; line-height: 1.6; color: var(--body); }
+	.tags { list-style: none; margin: 0.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; font-size: 0.7rem; color: var(--muted); }
+	.tags li { padding: 0.1rem 0.45rem; border: 1px solid var(--line-strong); border-radius: 4px; }
+	.links { display: flex; align-items: center; gap: 1.25rem; margin: 0.6rem 0 0; font-size: 0.82rem; }
+	.play {
+		display: inline-flex;
+		align-items: center;
+		min-height: 40px;
+		padding: 0 1rem;
+		border-radius: 6px;
+		background: var(--teal);
+		color: var(--bg) !important;
+		font-weight: 700;
+	}
+	.play:hover { background: var(--teal-bright); text-decoration: none; }
+
+	.statusbar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.25rem;
+		padding: 0.35rem 1rem;
+		background: var(--teal);
+		color: var(--bg);
+		font-size: 0.75rem;
+		font-weight: 500;
+	}
+	.push { margin-left: auto; }
+
+	@media (max-width: 480px) {
+		.window-title { display: none; }
+		.titlebar a { margin-left: auto; }
+		.push { margin-left: 0; }
+	}
+</style>
