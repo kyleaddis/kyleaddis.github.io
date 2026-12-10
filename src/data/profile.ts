@@ -134,7 +134,7 @@ export const projects: Project[] = [
 ];
 
 export type Game = {
-	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'skyfire-crown';
+	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'jingle-keys' | 'little-doodles' | 'skyfire-crown';
 	title: string;
 	kind: string;
 	ages: string;
@@ -178,6 +178,28 @@ export const games: Game[] = [
 		tags: ['Canvas', 'Touch', 'iPad'],
 		url: 'https://kyleaddis.com/little-hero-games/',
 		repo: 'https://github.com/kyleaddis/little-hero-games',
+	},
+	{
+		slug: 'jingle-keys',
+		title: 'Jingle Keys',
+		kind: 'light-up piano',
+		ages: 'toddlers',
+		description:
+			'A Christmas piano whose keys glow in rainbow colours. Tap a song to hear it play itself while sheet music scrolls along, or turn on magic keys so any tap plays the next note.',
+		tags: ['Web Audio', 'Multi-touch', 'iPad'],
+		url: 'https://kyleaddis.com/piano/',
+		repo: 'https://github.com/kyleaddis/piano',
+	},
+	{
+		slug: 'little-doodles',
+		title: 'Little Doodles',
+		kind: 'drawing app',
+		ages: 'toddlers',
+		description:
+			'Finger painting with big colour buttons, a rainbow brush and picture stamps. Several fingers can draw at once, and the sponge wipes the page clean.',
+		tags: ['Canvas', 'Multi-touch', 'iPad'],
+		url: 'https://kyleaddis.com/draw/',
+		repo: 'https://github.com/kyleaddis/draw',
 	},
 	{
 		slug: 'skyfire-crown',
