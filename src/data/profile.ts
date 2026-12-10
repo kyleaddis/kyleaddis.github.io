@@ -134,7 +134,7 @@ export const projects: Project[] = [
 ];
 
 export type Game = {
-	slug: 'little-heroes-3d' | 'little-hero-games' | 'skyfire-crown';
+	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'skyfire-crown';
 	title: string;
 	kind: string;
 	ages: string;
@@ -146,6 +146,17 @@ export type Game = {
 
 // Everything here plays in a browser: no install, no sign-in.
 export const games: Game[] = [
+	{
+		slug: 'zoo-breakout',
+		title: 'Zoo Breakout',
+		kind: '3D adventure',
+		ages: 'young kids',
+		description:
+			"Pick a fox, bunny or raccoon and sneak out of the zoo. A monkey, a hippo, an elephant and a giraffe will help you past each obstacle, but first they'll challenge you to a mini-game.",
+		tags: ['Three.js', 'WebGL', 'Keyboard, mouse or touch'],
+		url: 'https://kyleaddis.com/zoo-breakout/',
+		repo: 'https://github.com/kyleaddis/zoo-breakout',
+	},
 	{
 		slug: 'little-heroes-3d',
 		title: 'Little Heroes 3D',
