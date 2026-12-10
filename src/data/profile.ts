@@ -152,7 +152,7 @@ export const games: Game[] = [
 		kind: '3D adventure',
 		ages: 'young kids',
 		description:
-			"Pick a fox, bunny or raccoon and sneak out of the zoo. A monkey, a hippo, an elephant and a giraffe will help you past each obstacle, but first they'll challenge you to a mini-game.",
+			"Pick a fox, bunny or raccoon and find your way home across three levels: a sunny zoo, a frosty ice park and a moonlit farm. Eleven animal friends help you past each obstacle, but first they challenge you to a mini-game. Hidden stars in every level.",
 		tags: ['Three.js', 'WebGL', 'Keyboard, mouse or touch'],
 		url: 'https://kyleaddis.com/zoo-breakout/',
 		repo: 'https://github.com/kyleaddis/zoo-breakout',
