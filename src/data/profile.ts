@@ -134,7 +134,7 @@ export const projects: Project[] = [
 ];
 
 export type Game = {
-	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'jingle-keys' | 'little-doodles' | 'skyfire-crown';
+	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'jingle-keys' | 'little-doodles' | 'skyfire-crown' | 'animation-creator';
 	title: string;
 	kind: string;
 	ages: string;
@@ -211,6 +211,17 @@ export const games: Game[] = [
 		tags: ['Canvas', 'Keyboard or touch', 'iPad'],
 		url: 'https://kyleaddis.com/skyfire-crown/',
 		repo: 'https://github.com/kyleaddis/skyfire-crown',
+	},
+	{
+		slug: 'animation-creator',
+		title: 'Animation Creator',
+		kind: 'stop-motion studio',
+		ages: 'all ages',
+		description:
+			'Make stop-motion movies with a webcam. Snap frames one at a time with an onion skin of the last shot to line up the next, drag frames around the timeline, play it back at any speed and export a video. No camera? Build one from your own pictures.',
+		tags: ['Webcam', 'Canvas', 'MediaRecorder'],
+		url: 'https://kyleaddis.com/animation_app/',
+		repo: 'https://github.com/kyleaddis/animation_app',
 	},
 ];
 
