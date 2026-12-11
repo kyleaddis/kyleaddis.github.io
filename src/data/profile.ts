@@ -218,8 +218,8 @@ export const games: Game[] = [
 		kind: 'stop-motion studio',
 		ages: 'all ages',
 		description:
-			'Make stop-motion movies with a webcam. Snap frames one at a time with an onion skin of the last shot to line up the next, drag frames around the timeline, play it back at any speed and export a video. No camera? Build one from your own pictures.',
-		tags: ['Webcam', 'Canvas', 'MediaRecorder'],
+			'Make stop-motion movies with a webcam, or draw them. Paint a background, add foreground pieces and nudge them between frames, with an onion skin of the last shot to line up the next. Drag frames around the timeline, play it back at any speed and export a video.',
+		tags: ['Webcam', 'Drawing', 'Canvas', 'MediaRecorder'],
 		url: 'https://kyleaddis.com/animation_app/',
 		repo: 'https://github.com/kyleaddis/animation_app',
 	},
