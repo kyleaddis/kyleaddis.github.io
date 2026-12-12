@@ -134,7 +134,7 @@ export const projects: Project[] = [
 ];
 
 export type Game = {
-	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'jingle-keys' | 'little-doodles' | 'skyfire-crown' | 'animation-creator';
+	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'jingle-keys' | 'little-doodles' | 'skyfire-crown' | 'animation-creator' | 'comic-studio';
 	title: string;
 	kind: string;
 	ages: string;
@@ -222,6 +222,17 @@ export const games: Game[] = [
 		tags: ['Webcam', 'Drawing', 'Canvas', 'MediaRecorder'],
 		url: 'https://kyleaddis.com/animation_app/',
 		repo: 'https://github.com/kyleaddis/animation_app',
+	},
+	{
+		slug: 'comic-studio',
+		title: 'Comic Studio',
+		kind: 'comic maker',
+		ages: 'ages 7–12',
+		description:
+			'Draw your own comic book. Pick a page of panels, draw with pen, marker, rainbow and spray tools, then add speech bubbles, sound effects like POW and BAM, and stickers. Flip through it in reading mode, or save it as a PDF comic book to print.',
+		tags: ['Canvas', 'Drawing', 'Touch or mouse', 'PDF'],
+		url: 'https://kyleaddis.com/comics/',
+		repo: 'https://github.com/kyleaddis/comics',
 	},
 ];
 
