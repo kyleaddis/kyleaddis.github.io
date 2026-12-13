@@ -134,7 +134,7 @@ export const projects: Project[] = [
 ];
 
 export type Game = {
-	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'jingle-keys' | 'little-doodles' | 'skyfire-crown' | 'animation-creator' | 'comic-studio';
+	slug: 'zoo-breakout' | 'little-heroes-3d' | 'little-hero-games' | 'captains-wheel' | 'jingle-keys' | 'little-doodles' | 'skyfire-crown' | 'animation-creator' | 'comic-studio';
 	title: string;
 	kind: string;
 	ages: string;
@@ -178,6 +178,17 @@ export const games: Game[] = [
 		tags: ['Canvas', 'Touch', 'iPad'],
 		url: 'https://kyleaddis.com/little-hero-games/',
 		repo: 'https://github.com/kyleaddis/little-hero-games',
+	},
+	{
+		slug: 'captains-wheel',
+		title: "Captain's Wheel",
+		kind: 'pirate ship',
+		ages: 'toddlers',
+		description:
+			'Hold the iPad like a ship\'s wheel and turn it to steer. Dolphins, sharks, volcanoes, storms and the Kraken turn up at sea, a pirate voice calls them out, and shouting "fire!" fires the cannon.',
+		tags: ['Device motion', 'Voice', 'iPad'],
+		url: 'https://kyleaddis.com/pirate-wheel/',
+		repo: 'https://github.com/kyleaddis/pirate-wheel',
 	},
 	{
 		slug: 'jingle-keys',
